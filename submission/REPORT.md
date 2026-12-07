@@ -1,34 +1,35 @@
-# LAB 21 · Báo cáo (1 trang)
+# LAB 21 · Báo cáo
 
-Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
-Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Nhóm: Triệu Tuấn Minh · Máy train: Colab Tesla T4 · Adapter: live (nhóm tự train)
+Đường: LogiX · Model: Qwen/Qwen3-0.6B
+Repo: K5-L3B-Track3-Day21-TrieuTuanMinh-2A202604123-LoRASFT · Thành viên và đóng góp: xem `TEAM.md`
+Link adapter/GGUF: chưa có link chia sẻ · Công cụ AI: Copilot hỗ trợ hoàn thiện báo cáo
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Loss chỉ tính trên quyết định cuối của assistant (lệnh gọi tool và token kết thúc): 37/1194 token, khoảng 3,1%. Prompt và tool result bị loại vì là ngữ cảnh/kết quả từ môi trường, không phải nội dung model cần học để tự sinh. Prompt inference khớp prefix ở decision được audit; toàn trajectory chỉ khớp 1/4 lượt.
 
 ## 2 · Train
-Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
-[viết 1–2 câu: loss nói gì, và vì sao không dùng nó để kết luận]
+Config: r=16, α=32, all-linear, lr=2e-4, 1 epoch · 1.040 rows · 11,5 phút.
+Loss ghi nhận giảm từ 0,6446 (step 5) xuống 0,0039 (step 130). Loss thấp cho thấy mô hình khớp dữ liệu train hơn, không chứng minh làm đúng task; đánh giá held-out ở CP3 mới dùng để so sánh.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+## 3 · Base vs adapted trên cùng dev task IDs (k = 3)
 
 | | prompt | pass^k | tokens / solved |
-|---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+|---|---|---:|---:|
+| base (prompt tốt nhất) | few | 0,3667 | 10.599 |
+| adapted | zero | 1,0000 | 2.986 |
+| regression: SQL | few → few | 0,1333 → 0,1333 | |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Kết luận: adapted vượt base few-shot trên tool contract và dùng ít token hơn mỗi task giải được; điểm SQL không đổi (delta 0). Kết quả chỉ trên dev benchmark này.
 
-## 4 · Export
-| file | MB | pass^k |
-|---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+## 4 · Export — chưa hoàn tất CP4
+| file / bản ghi kết quả | MB | pass^k |
+|---|---:|---:|
+| trước export (adapted HF) | — | 1,0000 |
+| n21-f16.gguf (bản ghi trong `results/export-n21-f16.json`) | 1.198,2 | 0,9667 |
+| n21-Q8_0.gguf (bản ghi trong `results/export-n21-Q8_0.json`) | 639,4 | 0,9667 |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Hai bản ghi export giảm pass^k 0,0333 so với adapted trước export. Chưa xác minh chat template bên trong GGUF, chưa có link chia sẻ; CP4 chưa hoàn tất (chưa tổng hợp `results/export.json` và kiểm tra template).
 
 ## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+Đánh giá có 30 dev task, k=3 và một seed; scorer theo contract có thể bỏ sót trường hợp ngoài benchmark. Kết quả export có một lần thử không đạt; chưa kiểm tra trên máy/backend khác hoặc xác nhận template GGUF.
