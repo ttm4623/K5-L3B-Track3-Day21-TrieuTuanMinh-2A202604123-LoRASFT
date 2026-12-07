@@ -1,12 +1,11 @@
 # LAB 21 · Nhóm
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Tên nhóm: Cá nhân · Lớp: L3B · Repo: [điền tên repo theo SUBMISSION.md]
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 |  Triệu Tuấn Minh | 2A202604123 | Thanh viên chính | có |
+
 
 Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
@@ -14,14 +13,10 @@ Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
 
 Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
 
-## NguyenVanA-2201234
+## TrieuTuanMinh-2A202604123
 
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
+- Checkpoint đã làm: Tất cả
 - Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- Đóng góp: 100%
 
-## HoVaTen-MSSV
 
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
