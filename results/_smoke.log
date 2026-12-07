@@ -1,0 +1,13 @@
+
+[1m== train ('tool',) · r=16 α=32 lr=0.0002 epochs=1.0 → adapters/n21-lora-smoke ==[0m
+device: CPU → fp32; training 0.6B here is slow: use the instructor's recorded adapter
+dataset: {"read": 1058, "after_verdict_filter": 782, "after_dedupe": 727, "rows": 32, "tokens": 34252, "supervised_tokens": 977, "supervised_share": 0.0285}
+Loading weights:   0%|          | 0/311 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 42/311 [00:00<00:00, 390.63it/s]Loading weights:  26%|██▋       | 82/311 [00:00<00:00, 309.36it/s]Loading weights:  37%|███▋      | 114/311 [00:00<00:00, 289.70it/s]Loading weights:  46%|████▋     | 144/311 [00:00<00:00, 265.69it/s]Loading weights:  55%|█████▍    | 171/311 [00:00<00:00, 247.34it/s]Loading weights:  63%|██████▎   | 196/311 [00:00<00:00, 238.02it/s]Loading weights:  71%|███████   | 220/311 [00:00<00:00, 231.68it/s]Loading weights:  78%|███████▊  | 244/311 [00:01<00:00, 205.88it/s]Loading weights:  85%|████████▌ | 265/311 [00:01<00:00, 198.38it/s]Loading weights:  92%|█████████▏| 286/311 [00:01<00:00, 193.25it/s]Loading weights:  98%|█████████▊| 306/311 [00:01<00:00, 188.37it/s]Loading weights: 100%|██████████| 311/311 [00:01<00:00, 228.68it/s]
+trainable params: 10,092,544 / 606,142,464 (1.67%)
+  0%|          | 0/4 [00:00<?, ?it/s] 25%|██▌       | 1/4 [06:15<18:46, 375.34s/it] 50%|█████     | 2/4 [12:31<12:31, 375.66s/it] 75%|███████▌  | 3/4 [20:00<06:49, 409.17s/it]100%|██████████| 4/4 [2:23:21<00:00, 3169.61s/it]                                                 {'train_runtime': '8602', 'train_samples_per_second': '0.004', 'train_steps_per_second': '0', 'train_loss': '0.6823', 'epoch': '1'}
+100%|██████████| 4/4 [2:23:21<00:00, 3169.61s/it]100%|██████████| 4/4 [2:23:21<00:00, 2150.43s/it]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+saved adapter → D:\K5-L3B-Track3-Day21-TrieuTuanMinh-2A202604123-LoRASFT\adapters\n21-lora-smoke  (143.4 min)
+
+rows 32 · supervised 2.9% of tokens · 10,092,544 trainable params · 143.4 min
+Loss giảm chưa nói lên điều gì. Bước 3 mới trả lời: model có làm đúng task trên dev không?
