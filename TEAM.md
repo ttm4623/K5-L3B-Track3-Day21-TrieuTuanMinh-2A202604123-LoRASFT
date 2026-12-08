@@ -15,8 +15,11 @@ Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (kh
 
 ## TrieuTuanMinh-2A202604123
 
-- Checkpoint đã làm: CP1, CP2, CP3; CP4 chưa hoàn tất
-- Đã làm gì: Thực hiện mask audit, train LoRA trên dữ liệu LogiX và so sánh adapter với base trên dev set. Có kết quả thử export f16 và Q8_0, nhưng chưa hoàn thành kiểm tra chat template và đóng gói kết quả CP4 vì chạy quá lâu không xong, do máy
+- Checkpoint đã làm: CP1, CP2, CP3, CP4 hoàn tất; CP5 đang thực hiện.
+- CP1–CP3: Hoàn thành mask audit, train LoRA trên dữ liệu LogiX và so sánh adapter với base trên dev set.
+- CP4: Merge adapter `n21-lora`, export GGUF f16, Q8_0 và Q4_K_M; có chat template trong GGUF và đánh giá cùng 30 dev task IDs. Kết quả: HF trước export pass@k 1.0000; f16 và Q8_0 pass@k 0.9667 / pass1 0.9889; Q4_K_M pass@k 0.9000 / pass1 0.9333; format 1.0000 cho các bản. Kết quả được lưu trong `results/export.json` và các file `results/export-n21-*.json`.
+- CP5: Tạo bộ dữ liệu đơn hàng tổng hợp và chia theo group thành 210 train / 30 dev; mask audit có 210 rows, 0 skipped, supervised share 30.84%. Đã train adapter `adapters/orders-lora` trên CPU (fp32), 27 steps, khoảng 22.9 phút. Metadata ở `adapters/orders-lora/train_meta.json`.
+- CP5 còn lại: `results/free_check.json` hiện ghi `bench` và `overlap` là null; chưa có kết quả compare/export cho adapter đơn hàng trong `results/`. Cần chạy audit overlap với dev set, compare và export trên benchmark này rồi cập nhật kết quả.
 - Đóng góp: 100%
 
 

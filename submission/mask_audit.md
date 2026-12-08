@@ -34,4 +34,4 @@ cho e đặt bốn cái giày chạy nha, địa chỉ Hải Phòng. giao thư�
 
 ## Nhận xét của bạn
 
-<!-- 3–5 câu: dữ liệu từ đâu, phần nào mang loss và vì sao, benchmark có thật sự held-out không (số overlap). -->
+Ở ví dụ A-0002, mask decision chỉ tính loss trên quyết định gọi tool cuối (assign_vehicle) và token kết thúc: 37/1194 token, khoảng 3,1%. Phần prompt, các lượt gọi tool trước đó, <think> và đặc biệt là tool_response chỉ làm ngữ cảnh; không tính loss trên kết quả tool vì đó là dữ liệu môi trường trả về, không phải nội dung model cần tự tạo. Nếu dùng everything, loss sẽ tính trên cả 1194 token, kể cả tool result, khiến model có thể học bắt chước hoặc tự bịa dữ liệu quan sát thay vì chỉ học quyết định. Prompt inference khớp prefix cho decision đang kiểm tra, nhưng bảng cho thấy chỉ 1/4 lượt trong toàn trajectory khớp, nên cần lưu ý khi áp dụng cho các lượt trước.
