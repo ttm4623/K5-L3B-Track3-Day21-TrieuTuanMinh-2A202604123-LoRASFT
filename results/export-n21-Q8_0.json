@@ -44,7 +44,7 @@
  "format": 1.0,
  "prompt_tokens_per_call": 1032,
  "tokens_per_solved": 2991,
- "wall_s": 2151.2,
+ "wall_s": 1318.2,
  "per_task": {
   "A-0019": 3,
   "A-0021": 3,
@@ -440,8 +440,8 @@
    "task_id": "A-0075",
    "trial": 0,
    "turns": 2,
-   "prompt_tokens": 1907,
-   "completion_tokens": 68,
+   "prompt_tokens": 1904,
+   "completion_tokens": 65,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },
@@ -449,8 +449,8 @@
    "task_id": "A-0075",
    "trial": 1,
    "turns": 2,
-   "prompt_tokens": 1904,
-   "completion_tokens": 65,
+   "prompt_tokens": 1907,
+   "completion_tokens": 68,
    "ok": true,
    "reason": "đúng lô, đúng kênh"
   },

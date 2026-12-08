@@ -19,6 +19,7 @@ import subprocess
 import sys
 import time
 import urllib.request
+import zipfile
 from pathlib import Path
 
 from .data import ROOT
@@ -62,24 +63,35 @@ def fetch_converter(dest: Path | None = None) -> Path:
 
 
 def fetch_binaries() -> dict:
-    """Linux/Colab: download the prebuilt CPU build of the pinned tag (no compile)."""
-    if platform.system() != "Linux":
-        raise RuntimeError("on macOS: `brew install llama.cpp` (ships llama-quantize and llama-server)")
+    """Download a prebuilt CPU build of the pinned tag on Linux or Windows (no compile)."""
+    system = platform.system()
+    if system not in ("Linux", "Windows"):
+        raise RuntimeError("install llama.cpp with `brew install llama.cpp` (ships llama-quantize and llama-server)")
     dest = ROOT / ".llama-bin"
-    if not list(dest.rglob("llama-server")):
+    server_name = "llama-server.exe" if system == "Windows" else "llama-server"
+    if not list(dest.rglob(server_name)):
         dest.mkdir(exist_ok=True)
-        # GPU box (Colab T4): the CUDA build, so -ngl 99 serves on the GPU; otherwise the CPU build.
-        flavour = "ubuntu-cuda-12.8-x64" if shutil.which("nvidia-smi") else "ubuntu-x64"
+        if system == "Windows":
+            flavour, archive_name = "win-cpu-x64", "llama.zip"
+        else:
+            # GPU box (Colab T4): the CUDA build, so -ngl 99 serves on the GPU; otherwise the CPU build.
+            flavour = "ubuntu-cuda-12.8-x64" if shutil.which("nvidia-smi") else "ubuntu-x64"
+            archive_name = "llama.tar.gz"
         url = (f"https://github.com/ggml-org/llama.cpp/releases/download/{LLAMA_TAG}/"
-               f"llama-{LLAMA_TAG}-bin-{flavour}.tar.gz")      # release assets are .tar.gz (checked for b12977)
-        tgz = dest / "llama.tar.gz"
+               f"llama-{LLAMA_TAG}-bin-{flavour}.{ 'zip' if system == 'Windows' else 'tar.gz' }")
+        archive = dest / archive_name
         print(f"downloading {url}")
-        urllib.request.urlretrieve(url, tgz)
-        subprocess.run(["tar", "-xzf", str(tgz), "-C", str(dest)], check=True)
+        urllib.request.urlretrieve(url, archive)
+        if system == "Windows":
+            with zipfile.ZipFile(archive) as bundle:
+                bundle.extractall(dest)
+        else:
+            subprocess.run(["tar", "-xzf", str(archive), "-C", str(dest)], check=True)
     exe = {p.name: str(p) for p in dest.rglob("llama-*") if p.is_file()}
     for p in exe.values():
         os.chmod(p, 0o755)
-    return {"quantize": exe.get("llama-quantize"), "server": exe.get("llama-server")}
+    return {"quantize": exe.get("llama-quantize.exe" if system == "Windows" else "llama-quantize"),
+            "server": exe.get(server_name)}
 
 
 def convert(merged_dir: Path, out_gguf: Path, src: Path) -> Path:

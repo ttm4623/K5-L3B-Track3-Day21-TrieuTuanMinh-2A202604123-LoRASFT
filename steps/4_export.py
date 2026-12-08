@@ -4,8 +4,8 @@
     python steps/4_export.py --adapter adapters/n21-lora                 # f16 + Q8_0 + Q4_K_M
     python steps/4_export.py --adapter adapters/n21-lora --limit 20 --quants Q4_K_M
 
-Needs llama.cpp: macOS `brew install llama.cpp`; Linux/Colab: the script downloads the pinned prebuilt
-build. The converter (convert_hf_to_gguf.py) is fetched from the same tag.
+Needs llama.cpp: macOS `brew install llama.cpp`; Linux/Colab and Windows download the pinned prebuilt
+build (Windows uses CPU binaries). The converter (convert_hf_to_gguf.py) is fetched from the same tag.
 Compares every exported file against the pre-export score in results/adapted-<contract>-zero.json.
 Free track: --bench <same benchmark as step 3> [--model <base>] compares against results/adapted-custom-zero.json.
 """
@@ -57,10 +57,10 @@ if a.bench:      # free track
     from labkit import custom
     bench = custom.Bench(a.bench, default_scorer=a.scorer, threshold=a.threshold)
     dev = bench.items[: a.limit or None]
-    before = json.loads((ROOT / "results" / "adapted-custom-zero.json").read_text())
+    before = json.loads((ROOT / "results" / "adapted-custom-zero.json").read_text(encoding="utf-8"))
 else:
     dev = [t for t in data.load_tasks() if t["split"] == "dev" and t["contract"] == a.contract][: a.limit or None]
-    before = json.loads((ROOT / "results" / f"adapted-{a.contract}-zero.json").read_text())
+    before = json.loads((ROOT / "results" / f"adapted-{a.contract}-zero.json").read_text(encoding="utf-8"))
 rows = [before | {"name": "adapted (HF, trước export)"}]
 gpu = 99 if platform.system() == "Darwin" or os.environ.get("N21_GPU_LAYERS") else 0
 for f in files:

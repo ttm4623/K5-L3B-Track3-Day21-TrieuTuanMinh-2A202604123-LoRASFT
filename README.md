@@ -94,7 +94,7 @@ python steps/4_export.py --adapter adapters/n21-lora --limit 30   # port 8090; t
 merge (W + α/r·BA) → `convert_hf_to_gguf.py` → GGUF f16 → `llama-quantize` Q8_0 / Q4_K_M → `llama-server --jinja`
 → chạy lại dev slice và so với điểm trước export. File GGUF mang theo **bản chat template riêng của nó**, nên file đã export
 là một model mới cho tới khi dev slice nói khác. llama.cpp được pin ở build `b12977`: macOS `brew install llama.cpp`; trên Linux/Colab
-script tự tải bản build sẵn.
+và Windows script tự tải bản build CPU sẵn.
 
 Thử thêm: `--no-template-kwargs` (không gửi `enable_thinking=false`). Điểm thay đổi thế nào?
 
